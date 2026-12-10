@@ -1,3 +1,5 @@
+from eliminar_elementos_repetidos import eliminar_repetidos
+
 class Conjunto_General(): # clase general que sirve como controlador y etsa vacia
 
     __slots__ = ()
@@ -12,26 +14,7 @@ class Conjunto(Conjunto_General):
 
         self.nombre = nombre
         
-        repite_elemento = 0 # variable para saber si un elemento esta o no repetido 
-
-        lista_limpia = [] # lista donde se guarda los no duplicados
-
-        for i in range(0, len(elementos)): # eliminamos elementos duplicados
-
-            for j in range(0, len(elementos)): 
-
-                if (elementos[i] == elementos[j] and i != j and j < i): # se repite elemento, 
-
-                    # el j < i es para solo mirar si hay duplicado de los elementos anteriores
-
-                    repite_elemento = 1
-
-            if (repite_elemento == 1):
-
-                repite_elemento = 0
-
-            else:
-                lista_limpia.append(elementos[i]) # si no se repite se añade
+        lista_limpia = eliminar_repetidos(elementos)
 
 
         # al final la lista de elementos sera la nueva lista limpia
@@ -48,6 +31,8 @@ class Conjunto(Conjunto_General):
 
 
 class Pertenencia(Conjunto_General):
+
+    __slots__ = ("pertenece",)
 
     def __init__(self, pertenece):
 
@@ -86,14 +71,3 @@ class Operador(Conjunto_General):
 
     
    
-class Parentesis(Conjunto_General): # clase que define los () 
-
-  __slots__ = ("parentesis",) 
-
-  def __init__(self, parentesis):
-    
-    if (parentesis == "(" or parentesis == ")"):
-      self.parentesis = parentesis
-    
-    else:
-      raise Exception("Wrong delimeters")
