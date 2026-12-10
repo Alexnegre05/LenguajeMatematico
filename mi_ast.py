@@ -6,6 +6,14 @@ class AST():
 
     # precedence es un diccionario que contiene cómo funciona la operación (la precedencia)
     precedencia = {
+        "∩": 9,      
+        "∪": 8,      
+        "-": 8,      
+        "Δ": 8,      
+        "⊆": 7,      
+        "⊈": 7,      
+        "∈": 6,      
+        "∉": 6,      
         "¬":5,
         "^":4,
         "v":3,

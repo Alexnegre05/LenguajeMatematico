@@ -31,7 +31,7 @@ class OperacionPertenencia(Conjunto_General):
 
         if (self.elemento in elementos_conjunto): # si esta en la lista 
 
-            if (self.pertenencia.pertenece == "∈"): # dependiendo de si quiere mirar si algoe sta o no esta se devuelve una u otra cosa
+            if (self.pertenencia.operador == "∈"): # dependiendo de si quiere mirar si algoe sta o no esta se devuelve una u otra cosa
 
                 return 1
             
@@ -40,7 +40,7 @@ class OperacionPertenencia(Conjunto_General):
 
         else:
 
-            if (self.pertenencia.pertenece == "∈"):
+            if (self.pertenencia.operador == "∈"):
                 return 0
             
             else:
@@ -179,7 +179,7 @@ class OperacionSubconjunto(Conjunto_General):
     def resultado(self):
 
 
-        if(self.subconjunto.subconjunto == "⊆"):
+        if(self.subconjunto.operador == "⊆"):
         
             contador = 0 # si esta el elemento de el primer conjunto en el segundo todas las veces es que es subconjunto
             
@@ -201,7 +201,7 @@ class OperacionSubconjunto(Conjunto_General):
             else:
                 return 0
 
-        elif(self.subconjunto.subconjunto == "⊈"):
+        elif(self.subconjunto.operador == "⊈"):
         
             contador = 0 # si esta el elemento de el primer conjunto en el segundo todas las veces es que es subconjunto
             

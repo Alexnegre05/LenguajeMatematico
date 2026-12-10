@@ -32,13 +32,13 @@ class Conjunto(Conjunto_General):
 
 class Pertenencia(Conjunto_General):
 
-    __slots__ = ("pertenece",)
+    __slots__ = ("operador",)
 
     def __init__(self, pertenece):
 
         if (pertenece in ("∈", "∉")): # comprueba si el pretenece es valido
 
-           self.pertenece = pertenece
+           self.operador = pertenece
 
         else:
            raise Exception("el operador no es valido")
@@ -46,18 +46,18 @@ class Pertenencia(Conjunto_General):
      
     def __str__(self):
             
-      return self.pertenece
+      return self.operador
 
 
 class Comparadores(Conjunto_General):
   
    
-  __slots__ = ("subconjunto",)
+  __slots__ = ("operador",)
 
   def __init__(self, subconjunto):
 
     if(subconjunto in ("⊆", "⊈")):  # comprueba si el operador es válido
-      self.subconjunto = subconjunto
+      self.operador = subconjunto
 
     else:
       raise Exception("el operador no es valido")
@@ -65,7 +65,7 @@ class Comparadores(Conjunto_General):
 
   def __str__(self):
        
-    return self.subconjunto
+    return self.operador
 
 
 
