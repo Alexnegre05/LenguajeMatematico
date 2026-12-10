@@ -19,7 +19,7 @@ class Proposicion(Logica): # clase que contiene una proposición, puede ser fals
         self.value = valor
 
     else:
-        raise Exception("A proposition only accepts values of 0 or 1")
+        raise Exception("La proposicion solo acepta 0 o 1")
 
 
 
@@ -36,16 +36,5 @@ class Operador(Logica): # clase que define cada operador que necesitamos en la l
       self.operador = operador
 
     else:
-      raise Exception("Operator not valid")
+      raise Exception("Operador no es valido")
 
-class Parentesis(Logica): # clase que define los () 
-
-  __slots__ = ("parentesis",) 
-
-  def __init__(self, parentesis):
-    
-    if (parentesis == "(" or parentesis == ")"):
-      self.parentesis = parentesis
-    
-    else:
-      raise Exception("Wrong delimeters")

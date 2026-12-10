@@ -47,6 +47,22 @@ class Conjunto(Conjunto_General):
     # que seguimos en f string
 
 
+class Pertenencia(Conjunto_General):
+
+    def __init__(self, pertenece):
+
+        if (pertenece in ("∈", "∉")): # comprueba si el pretenece es valido
+
+           self.pertenece = pertenece
+
+        else:
+           raise Exception("Operator not valid")
+     
+     
+    def __str__(self):
+            
+      return self.pertenece
+
 
 class Operador(Conjunto_General):
   
@@ -56,7 +72,7 @@ class Operador(Conjunto_General):
 
   def __init__(self, operador):
 
-    if(operador in ("∈", "∉", "∪", "∩", "-", "⊆", "⊈", "Δ")):  # comprueba si el operador es válido
+    if(operador in ("∪", "∩", "-", "⊆", "⊈", "Δ")):  # comprueba si el operador es válido
       self.operador = operador
 
     else:

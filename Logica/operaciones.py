@@ -1,4 +1,6 @@
-from Logica.modelos import Logica, Proposicion, Operador, Parentesis
+from Logica.modelos import Logica, Proposicion, Operador
+
+from check_parentesis import Parentesis
 
 
 
