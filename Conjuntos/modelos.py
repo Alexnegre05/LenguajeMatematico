@@ -1,4 +1,4 @@
-from eliminar_elementos_repetidos import eliminar_repetidos
+from Conjuntos.eliminar_elementos_repetidos import eliminar_repetidos
 
 class Conjunto_General(): # clase general que sirve como controlador y etsa vacia
 
@@ -41,7 +41,7 @@ class Pertenencia(Conjunto_General):
            self.pertenece = pertenece
 
         else:
-           raise Exception("Operator not valid")
+           raise Exception("el operador no es valido")
      
      
     def __str__(self):
@@ -49,19 +49,38 @@ class Pertenencia(Conjunto_General):
       return self.pertenece
 
 
-class Operador(Conjunto_General):
+class Comparadores(Conjunto_General):
   
-   # 
+   
+  __slots__ = ("subconjunto",)
+
+  def __init__(self, subconjunto):
+
+    if(subconjunto in ("⊆", "⊈")):  # comprueba si el operador es válido
+      self.subconjunto = subconjunto
+
+    else:
+      raise Exception("el operador no es valido")
+
+
+  def __str__(self):
+       
+    return self.subconjunto
+
+
+
+
+class Operador(Conjunto_General):
 
   __slots__ = ("operador",)
 
   def __init__(self, operador):
 
-    if(operador in ("∪", "∩", "-", "⊆", "⊈", "Δ")):  # comprueba si el operador es válido
+    if(operador in ("∪", "∩", "-", "Δ")):  # comprueba si el operador es válido
       self.operador = operador
 
     else:
-      raise Exception("Operator not valid")
+      raise Exception("el operador no es valido")
 
 
   def __str__(self):
