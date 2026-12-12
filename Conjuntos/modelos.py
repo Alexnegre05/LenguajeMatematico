@@ -4,7 +4,7 @@ class Conjunto_General(): # clase general que sirve como controlador y etsa vaci
 
     __slots__ = ()
 
-    pass
+    
 
 class Conjunto(Conjunto_General): 
 
@@ -13,13 +13,10 @@ class Conjunto(Conjunto_General):
     def __init__(self, nombre, elementos):
 
         self.nombre = nombre
-        
-        lista_limpia = eliminar_repetidos(elementos)
-
 
         # al final la lista de elementos sera la nueva lista limpia
 
-        self.elementos = lista_limpia
+        self.elementos = eliminar_repetidos(elementos)
             
 
 
@@ -35,7 +32,7 @@ class Conjunto(Conjunto_General):
 
 class Elemento(Conjunto_General):
    
-  __slots__ = ("elemento")
+  __slots__ = ("elemento",)
 
   def __init__(self, elemento):
 

@@ -98,58 +98,54 @@ class OperacionConjunto(Conjunto_General): # para la clase operacion
 
 
 
-        elif(self.operador.operador == "∩"): # interseccion
+        elif (self.operador.operador == "∩"): # interseccion
 
-            for i in range(0, len(self.conjunto1.elementos)):# iteramos las dos listas
+            lista2 = self.conjunto2.elementos # guardamos la referencia fuera del bucle para ir mas rapido
 
-                esta_elemento = 0
+            for elemento in self.conjunto1.elementos: # iteramos 
 
-                for j in range(0, len(self.conjunto2.elementos)):
+                if (elemento in lista2): # miramos si esta el elemento con in, si esta lo añadimos con append
 
-                    if (self.conjunto1.elementos[i] == self.conjunto2.elementos[j]): # si esta el elemento pone esta_elemento = 1
-
-                        esta_elemento = 1
-
-                if (esta_elemento == 1): # si esta el elemento lo añade
-
-                    conjunto_resultado.append(self.conjunto1.elementos[i])
-
-            conjunto_resultado = eliminar_repetidos(conjunto_resultado) # por si acaso eliminamos repetidos
+                    conjunto_resultado.append(elemento)
 
 
 
-        elif (self.operador.operador == "-"):
+        elif (self.operador.operador == "-"): # misma logica que la interseccion pero con not in
 
-            for i in range(0, len(self.conjunto1.elementos)): # miramos todos los elementso de el primer conjunto que no estan en el segundo
+            lista2 = self.conjunto2.elementos 
 
-                esta_elemento = 0
-
-                for j in range(0, len(self.conjunto2.elementos)):
-
-                    if (self.conjunto1.elementos[i] == self.conjunto2.elementos[j]): # si esta el elemento pone esta_elemento = 1
-
-                        esta_elemento = 1
-
-                if (esta_elemento == 0): # si se queda como 0 es decir no sale 
-
-                    conjunto_resultado.append(self.conjunto1.elementos[i])
+            for elemento in self.conjunto1.elementos: 
+            
+             if (elemento not in lista2): 
+            
+                conjunto_resultado.append(elemento)
 
 
         
 
         elif(self.operador.operador == "Δ"):
 
-            # esto es igual a (A-B) U (B-A) reutilizamos lo de antes
-            diferencia_1 = OperacionConjunto(self.conjunto1, Operador("-"), self.conjunto2).resultado()
+            # esto es igual a (A - B) U (B - A) directo sobre la lista resultado 
+            lista1 = self.conjunto1.elementos
 
-            diferencia_2 = OperacionConjunto(self.conjunto2, Operador("-"), self.conjunto1).resultado()
+            lista2 = self.conjunto2.elementos
 
-            conjunto_resultado = OperacionConjunto(diferencia_1, Operador("∪"), diferencia_2).resultado().elementos # como esto te devuelve un conjunto queremos el valor de eso
-            # lo queremos porque al final hacemos en la ultima linea conjunto_final = Conjunto(conjunto_resultado)
+            for elemento in lista1: # A - B
+
+                if (elemento not in lista2):
+
+                    conjunto_resultado.append(elemento)
+
+            for elemento in lista2: # B - A
+
+                if (elemento not in lista1):
+
+                    conjunto_resultado.append(elemento)
 
 
 
         conjunto_final = Conjunto("resultado", conjunto_resultado)
+        
         return conjunto_final
 
 
@@ -186,47 +182,24 @@ class OperacionSubconjunto(Conjunto_General):
 
     def resultado(self):
 
+        lista1 = self.conjunto1.elementos
 
-        if(self.subconjunto.operador == "⊆"):
-        
-            contador = 0 # si esta el elemento de el primer conjunto en el segundo todas las veces es que es subconjunto
-            
-            # devolvemos 1 si se cumple 0 en caso contrario
+        lista2 = self.conjunto2.elementos
 
-            for i in range(0, len(self.conjunto1.elementos)): # miramos todos los elementso de el primer conjunto que no estan en el segundo
-            
+        es_subconjunto = 1 # asumimos que si es subconjunto hasta que un elemento falle
 
-                for j in range(0, len(self.conjunto2.elementos)):
+        for elemento in lista1: # vamos elemento in elemento
 
-                    if (self.conjunto1.elementos[i] == self.conjunto2.elementos[j]): # si esta el elemento pone esta_elemento = 1
+            if (elemento not in lista2): # si un solo elemento no esta, ya no es subconjunto y salimos al instante
+                
+                es_subconjunto = 0
+                break
 
-                        contador = contador + 1
 
-            if (contador == len(self.conjunto1.elementos)):
+        if (self.subconjunto.operador == "⊆"): # dependiendo de el operador se devuelve un valor u otro
 
-                return 1
+            return es_subconjunto # devuelve 0 o 1
 
-            else:
-                return 0
+        elif (self.subconjunto.operador == "⊈"):
 
-        elif(self.subconjunto.operador == "⊈"):
-        
-            contador = 0 # si esta el elemento de el primer conjunto en el segundo todas las veces es que es subconjunto
-            
-            # devolvemos 1 si no se cumple 0 en caso contrario
-
-            for i in range(0, len(self.conjunto1.elementos)): # miramos todos los elementso de el primer conjunto que no estan en el segundo
-            
-
-                for j in range(0, len(self.conjunto2.elementos)):
-
-                    if (self.conjunto1.elementos[i] == self.conjunto2.elementos[j]): # si esta el elemento pone esta_elemento = 1
-
-                        contador = contador + 1
-
-            if (contador == len(self.conjunto1.elementos)):
-
-                return 0
-
-            else:
-                return 1
+            return 1 - es_subconjunto # misma logica que se uso para la negacion

@@ -13,7 +13,7 @@ from Logica.operaciones import Proposicion, Operador, Operacion
 
 class Check(Logica):
 
-
+  __slots__ = ("array",)
 
   def check(self): # función que comprueba si el array es correcto; devolverá 0 si no lo es y 1 si está todo correcto
 
@@ -142,6 +142,7 @@ class Check(Logica):
 
 class expresion(Check): # clase que usamos para definir cuándo estamos trabajando con múltiples proposiciones y operaciones
 
+  __slots__ = ("array",)
 
   def __init__(self, array):
 
