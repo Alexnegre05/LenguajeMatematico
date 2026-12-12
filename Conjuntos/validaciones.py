@@ -7,6 +7,7 @@ from Conjuntos.operaciones import OperacionConjunto, OperacionPertenencia, Opera
 
 class Check():
   
+
   def check(self): # función que comprueba si el array es correcto; devolverá 0 si no lo es y 1 si está todo correcto
  
      
@@ -38,7 +39,7 @@ class Check():
 
       if (i != len(self.array) - 1): # para evitar el caso de que al hacer i + 1 pete
 
-        if (isinstance(self.array[i], Operador) == True and isinstance(self.array[i+1], Operador) == True):
+        if ((isinstance(self.array[i], Operador) == True or isinstance(self.array[i], Comparadores) == True or isinstance(self.array[i], Pertenencia) == True)and (isinstance(self.array[i+1], Operador) == True or isinstance(self.array[i+1], Pertenencia) == True or isinstance(self.array[i+1], Comparadores) == True)):
 
           return 0
 
@@ -94,6 +95,71 @@ class Check():
         if (necesitamos_return == 1): # si es necesario el return 
 
           return 0
+
+
+    # ahora de operadores no puedes empezar con un operador o finalizar con otro
+
+    if (isinstance(self.array[0], Operador) == True or isinstance(self.array[0], Comparadores) == True or isinstance(self.array[0], Pertenencia) == True):
+
+      return 0
+
+    if (isinstance(self.array[length - 1], Operador) == True or isinstance(self.array[length - 1], Comparadores) == True or isinstance(self.array[length - 1], Pertenencia) == True):
+
+      return 0
+
+    # no puede haber parentesis operador
+
+    for i in range(0, len(self.array)):
+
+
+      if (i != (len(self.array) - 1)): # quitamos el ultimo elememto para que no haya un desbordamiento con i + 1
+        
+        if (isinstance(self.array[i], Parentesis) == True and self.array[i].parentesis == "(" and (isinstance(self.array[i + 1], Operador) == True or isinstance(self.array[i + 1], Comparadores) == True or isinstance(self.array[i + 1], Pertenencia) == True)):
+
+            return 0
+
+      if (isinstance(self.array[i], Pertenencia)):
+        
+
+        for j in range(0, i): # buscamos si antes de Pertenencia aparece un subconjunto si lo hace return 0 
+
+          if (isinstance(self.array[j], Comparadores) == True): # si hay un comparador
+
+            if (self.array[j].operador == "⊆" or self.array[j].operador == "⊈"):
+
+              return 0
+
+        for j in range(i + 1, len(self.array)): # misma jugada pero hacia adelante 
+      
+              if (isinstance(self.array[j], Comparadores) == True): # si hay un comparador
+      
+                if (self.array[j].operador == "⊆" or self.array[j].operador == "⊈"):
+      
+                  return 0
+
+        # si tenemos una pertenene entonces delante solo puede haber o parentesis o un conjunto y el parentesis no es )
+
+        if (isinstance(self.array[i+1], Conjunto) == False and (isinstance(self.array[i + 1], Parentesis) == False or (isinstance(self.array[i + 1], Parentesis) == True and self.array[i + 1].parentesis == ")"))):
+
+          return 0
+
+      if (isinstance(self.array[i], Comparadores) == True or isinstance(self.array[i], Operador) == True):
+
+        if (i != 0): # no puede haber un elemento antes de el operador o comparador el i != 0 para que no pete
+
+          if (isinstance(self.array[i - 1], Elemento) == True):
+
+            return 0
+
+        if (i != len(self.array) - 1):
+
+          if (isinstance(self.array[i + 1], Elemento) == True):
+
+            return 0
+
+
+
+          
 
 
 
