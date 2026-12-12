@@ -1,55 +1,26 @@
 from Logica.modelos import Logica, Proposicion, Operador as OperadorLogico
-from Logica.validaciones import expresion
+from Logica.validaciones import expresion as expresion_logica
 
-from Conjuntos.modelos import Conjunto_General, Conjunto, Comparadores, Operador, Pertenencia
+from Conjuntos.modelos import Conjunto_General, Conjunto, Comparadores, Operador, Pertenencia, Elemento
 from Conjuntos.operaciones import OperacionSubconjunto, OperacionConjunto, OperacionPertenencia
 
+from Conjuntos.validaciones import expresion
+
 from check_parentesis import Parentesis
-# pruebas
 
-
-
-# 1. Prueba de creación y limpieza de duplicados
 A = Conjunto("A", [1, 1, 2, 3])
 B = Conjunto("B", [3, 4, 5, 5])
 C = Conjunto("C", [1, 2])
 vacio = Conjunto("∅", [])
 
-print("Conjunto A (sin duplicados):", A)  # Debe mostrar {1, 2, 3}
-print("Conjunto B (sin duplicados):", B)  # Debe mostrar {3, 4, 5}
 
-# 2. Pruebas de OperacionConjunto (devuelven un nuevo Conjunto)
-union = OperacionConjunto(A, Operador("∪"), B).resultado()
-print("A ∪ B:", union)  # Debe dar {1, 2, 3, 4, 5}
+# Fallo 1: Pertenencia dentro de paréntesis unida a un conjunto -> peta en OperacionConjunto
+array_fallo_1 = [Parentesis("("), Elemento(2), Pertenencia("∈"), A, Parentesis(")"), Operador("∪"), B]
 
-interseccion = OperacionConjunto(A, Operador("∩"), B).resultado()
-print("A ∩ B:", interseccion)  # Debe dar {3}
+# Fallo 2: Elemento justo después de cerrar paréntesis -> pasa check() y peta en AST
+array_fallo_2 = [Parentesis("("), A, Operador("∪"), B, Parentesis(")"), Elemento(3)]
 
-diferencia = OperacionConjunto(A, Operador("-"), B).resultado()
-print("A - B:", diferencia)  # Debe dar {1, 2}
+# Fallo 3: Pertenencia dentro de paréntesis comparada con un conjunto -> peta en OperacionSubconjunto
+array_fallo_3 = [Parentesis("("), Elemento(2), Pertenencia("∈"), A, Parentesis(")"), Comparadores("⊆"), B]
 
-dif_simetrica = OperacionConjunto(A, Operador("Δ"), B).resultado()
-print("A Δ B:", dif_simetrica)  # Debe dar {1, 2, 4, 5}
-
-# 3. Pruebas de OperacionSubconjunto (devuelven 1 o 0)
-sub1 = OperacionSubconjunto(C, Comparadores("⊆"), A).resultado()
-print("C ⊆ A (esperado 1):", sub1)
-
-sub2 = OperacionSubconjunto(B, Comparadores("⊆"), A).resultado()
-print("B ⊆ A (esperado 0):", sub2)
-
-no_sub = OperacionSubconjunto(B, Comparadores("⊈"), A).resultado()
-print("B ⊈ A (esperado 1):", no_sub)
-
-sub_vacio = OperacionSubconjunto(vacio, Comparadores("⊆"), A).resultado()
-print("∅ ⊆ A (esperado 1):", sub_vacio)
-
-# 4. Pruebas de OperacionPertenencia (devuelven 1 o 0)
-pert1 = OperacionPertenencia(2, Pertenencia("∈"), A).resultado()
-print("2 ∈ A (esperado 1):", pert1)
-
-pert2 = OperacionPertenencia(9, Pertenencia("∈"), A).resultado()
-print("9 ∈ A (esperado 0):", pert2)
-
-no_pert = OperacionPertenencia(9, Pertenencia("∉"), A).resultado()
-print("9 ∉ A (esperado 1):", no_pert)
+print(expresion(array_fallo_1).evaluar())
