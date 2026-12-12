@@ -30,6 +30,24 @@ class Conjunto(Conjunto_General):
     # que seguimos en f string
 
 
+
+
+
+class Elemento(Conjunto_General):
+   
+  __slots__ = ("elemento")
+
+  def __init__(self, elemento):
+
+      self.elemento = elemento
+
+  def __str__(self):
+               
+    return str(self.elemento)
+
+
+  
+   
 class Pertenencia(Conjunto_General):
 
     __slots__ = ("operador",)

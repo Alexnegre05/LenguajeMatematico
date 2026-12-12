@@ -1,10 +1,11 @@
-from Conjuntos.modelos import Conjunto_General, Conjunto, Operador, Pertenencia, Comparadores
+from Conjuntos.modelos import Conjunto_General, Conjunto, Operador, Pertenencia, Comparadores, Elemento
 from Conjuntos.eliminar_elementos_repetidos import eliminar_repetidos
 
 # necesitamos tres clases, una para la operacion con la pertenencia, para la de subconjuntos y otra la que es los otros operadores
+
 class OperacionPertenencia(Conjunto_General):
     
-    __slots__ = ("elemento", "conjunto", "pertenencia")
+    __slots__ = ("elemento", "pertenencia", "conjunto")
 
     def __init__(self, elemento, pertenencia, conjunto):
 
@@ -15,6 +16,10 @@ class OperacionPertenencia(Conjunto_General):
         if (isinstance(pertenencia, Pertenencia) == False): # si lo que recibes no es un coperador de pertenencia
 
             raise Exception("introduce un operador de pertenencia")
+
+        if (isinstance(elemento, Elemento) == False):
+
+            raise Exception("introduce un elemento")
 
         # ponemos los atributos
         self.elemento = elemento
@@ -29,7 +34,7 @@ class OperacionPertenencia(Conjunto_General):
         # esto solo devuelve 1 o 0 
         elementos_conjunto = self.conjunto.elementos
 
-        if (self.elemento in elementos_conjunto): # si esta en la lista 
+        if (self.elemento.elemento in elementos_conjunto): # si esta en la lista 
 
             if (self.pertenencia.operador == "∈"): # dependiendo de si quiere mirar si algoe sta o no esta se devuelve una u otra cosa
 
@@ -45,6 +50,9 @@ class OperacionPertenencia(Conjunto_General):
             
             else:
                 return 1
+
+
+
 
 
 class OperacionConjunto(Conjunto_General): # para la clase operacion
